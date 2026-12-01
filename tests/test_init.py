@@ -141,6 +141,31 @@ async def test_commands_are_confirmed_by_base_read(hass: HomeAssistant, free_por
         assert await hass.config_entries.async_unload(entry.entry_id)
 
 
+async def test_global_state_zero_is_mixed(hass: HomeAssistant, free_port: int) -> None:
+    """Observed 2026-12-01: one zone changed in the REHAU app -> the base writes 0 to reg 2."""
+    entry, conv = await _setup_with_capture(hass, free_port)
+    state_id = _entity_id(hass, "select", "rehau_global_climate_state")
+    try:
+        await conv.send(0, write_multiple(2, [3]))
+        await _settle(hass)
+        assert hass.states.get(state_id).state == "Standby"
+
+        await conv.send(0, write_multiple(2, [0]))
+        await _settle(hass)
+        state = hass.states.get(state_id)
+        assert state.state == "Mixed"
+        assert "Mixed" in state.attributes["options"]
+
+        with pytest.raises(HomeAssistantError):
+            await hass.services.async_call(
+                "select", "select_option", {"entity_id": state_id, "option": "Mixed"}, blocking=True
+            )
+        assert entry.runtime_data.bank.pending() == {}
+    finally:
+        await conv.close()
+        assert await hass.config_entries.async_unload(entry.entry_id)
+
+
 async def test_command_fails_without_converter(hass: HomeAssistant, free_port: int) -> None:
     entry = _entry(free_port)
     entry.add_to_hass(hass)

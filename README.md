@@ -136,7 +136,13 @@ add-on (port 502) and start the add-on. The migrated entry stays compatible with
   "no data" and answers by republishing its current values within seconds. Values shown in
   the meantime come from the last known state.
 - **Changes on the thermostat or in the REHAU app** reach Home Assistant within ~10 s
-  (zones). Global mode/state changes made in the app are usually *not* broadcast by the base.
+  (zones). A global state change made in the app is broadcast too (with the new state of every
+  zone); the base just does not *repeat* the global registers periodically.
+- **Global state "Mixed"**: when one zone is changed on its own (thermostat or app), the base
+  writes `0` to the global state, shown as *Mixed*. It cannot be selected.
+- **Automations that "own" the thermostats**: if an automation puts a preset or setpoint back
+  when it changes outside Home Assistant, changes made in the REHAU app will look as if the
+  integration undid them. Check the automation traces before reporting a revert.
 - In global mode *Auto* the bus does not say whether the system is heating or cooling.
 
 ## Diagnostics and troubleshooting

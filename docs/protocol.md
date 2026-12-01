@@ -19,14 +19,17 @@ must answer both unit IDs **240 and 241** — the base alternates between them.
 
 The base **applies what it reads**. Serving an old value reverts a change made elsewhere;
 serving **0** means "no data" and makes the base republish its own value.
-Global mode/state (registers 1/2) are rarely or never republished.
+Global mode/state (registers 1/2) are not republished periodically, but a global state change
+made in the app is broadcast at once (register 2 and every zone state; observed 2026-12-01).
+When the zones stop sharing one state (one zone changed on its own), the base writes **0** to
+register 2.
 
 ## Register map
 
 | Register | Content | Type |
 |---|---|---|
 | 1 | global mode: 1 auto, 2 heating, 3 cooling, 4 manual heating, 5 manual cooling | command |
-| 2 | global state: 1 normal, 2 reduced, 3 standby, 4 time program, 5 party, 6 holiday/absence | command |
+| 2 | global state: 1 normal, 2 reduced, 3 standby, 4 time program, 5 party, 6 holiday/absence; **0** = zones differ (written by the base) | command |
 | 3, 4, 5 | error / warning / hint flags (0/1) — the manual lists 3/5/6, but the base writes 3, 4, 5 and never 6 | broadcast |
 | 7, 8 | outside temperature, filtered outside temperature (DPT 9.001) | broadcast |
 | 10–13, 14–17, 18–21 | mixed circuit 1/2/3: valve %, pump 0/1, flow, return (DPT 9.001) | broadcast |

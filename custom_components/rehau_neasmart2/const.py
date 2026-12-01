@@ -71,6 +71,9 @@ PRESET_STATES_MAPPING = {
     "Absence": 6,
 }
 PRESET_STATES_MAPPING_REVERSE = {v: k for k, v in PRESET_STATES_MAPPING.items()}
+# The base writes 0 to the global state when the zones no longer share one state
+# (e.g. one zone changed on its thermostat or in the app). Display only.
+GLOBAL_STATE_MIXED = "Mixed"
 PRESET_CLIMATE_MODES_MAPPING = {
     "Auto": 1,
     "Heating": 2,

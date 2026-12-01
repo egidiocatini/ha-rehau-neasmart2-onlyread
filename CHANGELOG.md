@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Global climate state shows **Mixed** instead of *unknown* when the base writes `0` to register 2
+  (zones no longer share one state, e.g. one zone changed in the REHAU app). It cannot be selected.
+- Docs: a global state change made in the REHAU app *is* broadcast by the base (tested on a real
+  installation for issue #1); note about automations that put presets back, which look like the
+  integration undoing app changes.
+
 ## 1.0.0
 
 First release of the direct-SYSBUS version. Replaces the REST add-on + integration v0.3.

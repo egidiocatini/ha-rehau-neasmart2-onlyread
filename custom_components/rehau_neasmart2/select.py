@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from homeassistant.components.select import SelectEntity
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import RehauConfigEntry
 from .const import (
+    GLOBAL_STATE_MIXED,
     PRESET_CLIMATE_MODES_MAPPING,
     PRESET_CLIMATE_MODES_MAPPING_REVERSE,
     PRESET_STATES_MAPPING,
@@ -40,6 +42,7 @@ async def async_setup_entry(
                 REG_GLOBAL_STATE,
                 PRESET_STATES_MAPPING,
                 PRESET_STATES_MAPPING_REVERSE,
+                zero_option=GLOBAL_STATE_MIXED,
             ),
         ]
     )
@@ -55,6 +58,7 @@ class RehauGlobalSelect(RehauEntity, SelectEntity):
         reg: int,
         mapping: dict[str, int],
         reverse: dict[int, str],
+        zero_option: str | None = None,
     ) -> None:
         super().__init__(hub, f"{hub.id}_{key}", hub_device(hub))
         self._attr_translation_key = key
@@ -62,7 +66,9 @@ class RehauGlobalSelect(RehauEntity, SelectEntity):
         self._reg = reg
         self._mapping = mapping
         self._reverse = reverse
-        self._attr_options = list(mapping)
+        # Option shown when the base writes 0 to the register; it cannot be selected.
+        self._zero_option = zero_option
+        self._attr_options = [*mapping, *([zero_option] if zero_option else [])]
 
     @property
     def available(self) -> bool:
@@ -71,7 +77,12 @@ class RehauGlobalSelect(RehauEntity, SelectEntity):
 
     @property
     def current_option(self) -> str | None:
-        return self._reverse.get(self.hub.raw(self._reg) or 0)
+        raw = self.hub.raw(self._reg)
+        if raw == 0 and self._zero_option:
+            return self._zero_option
+        return self._reverse.get(raw or 0)
 
     async def async_select_option(self, option: str) -> None:
+        if option not in self._mapping:
+            raise ServiceValidationError(f"{self._key}: '{option}' is shown by the base, it cannot be set")
         await self.hub.async_command(self._reg, self._mapping[option], self._key)
