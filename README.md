@@ -73,7 +73,7 @@ Docker: publish the port or use host networking).
 ## Installation
 
 ### HACS
-1. HACS → ⋮ → *Custom repositories* → add `https://github.com/zbuh/ha-rehau-neasmart2` (type *Integration*).
+1. HACS → ⋮ → *Custom repositories* → add `https://github.com/zbuh/ha-rehau-neasmart2-onlyread` (type *Integration*).
 2. Install **Rehau NEA SMART 2.0** and restart Home Assistant.
 
 ### Manual
