@@ -155,7 +155,7 @@ add-on (port 502) and start the add-on. The migrated entry stays compatible with
   ```
 
 ## Credits
-  [zbuh](https://github.com/zbuh) for the original
+- [zbuh](https://github.com/zbuh) for the original
 - [Matteo Manzoni](https://github.com/MatteoManzoni) for the original
   [gateway add-on](https://github.com/MatteoManzoni/RehauNeasmart2.0_Gateway) and
   [integration](https://github.com/MatteoManzoni/rehau-neasmart2.0-integration-ha), which
