@@ -1,4 +1,4 @@
-# Rehau NEA SMART 2.0 for Home Assistant (direct SYSBUS)
+# Rehau NEA SMART 2.0 for Home Assistant (direct SYSBUS) ONLY READ
 
 Local, push-based integration for the **REHAU NEA SMART 2.0** underfloor heating/cooling
 controller. Home Assistant itself plays the role of REHAU's official *KNX gateway*
@@ -159,7 +159,7 @@ add-on (port 502) and start the add-on. The migrated entry stays compatible with
   ```
 
 ## Credits
-
+  [zbuh](https://github.com/zbuh) for the original
 - [Matteo Manzoni](https://github.com/MatteoManzoni) for the original
   [gateway add-on](https://github.com/MatteoManzoni/RehauNeasmart2.0_Gateway) and
   [integration](https://github.com/MatteoManzoni/rehau-neasmart2.0-integration-ha), which
