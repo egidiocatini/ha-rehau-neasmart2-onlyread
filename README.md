@@ -8,10 +8,6 @@ RS485-to-Ethernet converter.
 - **One component**: no add-on, no REST shim, no database. A tiny built-in Modbus TCP
   server runs inside Home Assistant.
 - **Real time**: the base broadcasts measurements every ~10 s and they show up immediately.
-- **Confirmed commands**: a setpoint/preset/mode change only succeeds once the base has
-  actually read it (about 2 s); otherwise the action raises an error instead of failing silently.
-- **Safe restarts**: stored commands are never replayed to the base (a change made on a
-  thermostat while Home Assistant was down is not undone).
 - **Auto-detection** of zones, mixed circuits, pumps and dehumidifiers during setup.
 - **Drop-in replacement** for [MatteoManzoni's add-on + integration](https://github.com/MatteoManzoni/rehau-neasmart2.0-integration-ha):
   same domain, same unique IDs, so existing entity IDs, automations and dashboards keep working.
