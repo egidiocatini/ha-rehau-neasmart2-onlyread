@@ -1,5 +1,8 @@
 """Register bank of the virtual gateway (no Home Assistant imports; testable on its own).
 
+READ-ONLY FORK: command registers are always served as 0 to the base,
+preventing any write from Home Assistant to the REHAU installation.
+
 The NEA SMART 2.0 base is the SYSBUS master. It broadcasts measurements (unit 0, FC16)
 and polls the command registers (FC3, units 240/241, roughly every 2 s per zone) - and
 it APPLIES whatever it reads. Therefore:
@@ -119,7 +122,11 @@ class RegisterBank:
         for reg in range(addr, addr + count):
             if reg in self._pending:
                 self._resolve(reg, True)
-        return [self._served.get(reg, 0) for reg in range(addr, addr + count)]
+        # READ-ONLY: command registers always served as 0 → base republishes its own values
+        return [
+            0 if reg in COMMAND_REGISTERS else self._served.get(reg, 0)
+            for reg in range(addr, addr + count)
+        ]
 
     # ------------------------------------------------------------ HA side: commands
     def command(self, reg: int, value: int) -> asyncio.Future[bool]:

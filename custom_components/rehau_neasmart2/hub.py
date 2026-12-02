@@ -1,4 +1,7 @@
-"""Hub: SYSBUS server + register bank + persistence + entity notifications."""
+"""Hub: SYSBUS server + register bank + persistence + entity notifications.
+
+READ-ONLY FORK: async_command raises immediately, preventing any write to the base.
+"""
 
 from __future__ import annotations
 
@@ -117,7 +120,12 @@ class RehauHub:
 
     # ------------------------------------------------------------ commands
     async def async_command(self, reg: int, value: int, what: str) -> None:
-        """Send a command and wait until the base has read it (about 2 s)."""
+        """Send a command and wait until the base has read it (about 2 s).
+
+        READ-ONLY FORK: always raises immediately.
+        """
+        raise HomeAssistantError(f"{what}: integration is in READ-ONLY mode (fork)")
+        # --- unreachable code below, kept for reference ---
         if not self.server.connected:
             raise HomeAssistantError(f"{what}: the RS485 converter is not connected")
         future = self.bank.command(reg, value)
